@@ -10,4 +10,4 @@ function ResultCard(props){
     </div>
 }
 
-export default ResultCard;
+export default ResultCard;  

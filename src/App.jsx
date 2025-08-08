@@ -9,6 +9,7 @@ import SearchBar from "./components/searchbar";
 import Orders from "./pages/orders";
 import Cart from "./pages/cart";
 import ProductDetails from "./pages/productDetails";
+import Search from "./pages/Search";
 
 function App() {
   const [searchResults, setSearchResults] = useState([]);
@@ -28,14 +29,14 @@ function App() {
           <Routes>
             <Route 
               path="/"
-              element={ <Home searchResults={searchResults} isLoading={isLoading} />}  
+              element={ <Home/>}  
             />
 
             <Route path="/product/:id/user/:userid" element={<ProductDetails />} />
 
             <Route path="/order" element={<Orders/>}  />
             <Route path="/cart" element={<Cart/>}  />
-            
+            <Route path="/search/:query" element={<Search/>}/>
 
           </Routes>
 

@@ -1,42 +1,48 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import {useNavigate} from 'react-router-dom';
 
 import { Search } from "lucide-react";
 import { SearchCheck } from "lucide-react";
 
-function SearchBar({ setSearchResults, isLoading, setIsLoading }) {
+function SearchBar() {
   // const {setSearchResults, isLoading, setIsLoading} = props;
   const [searchTerm, setSearchTerm] = useState("");
   // const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   function handleInputChange(event) {
     const query = event.target.value;
     setSearchTerm(query);
   }
 
-  async function handleSearch() {
-    if (searchTerm === "") {
-      return toast.warning("Search term is required.");
-    }
-
-    try {
-      setIsLoading(true);
-      const url = `https://dummyjson.com/products/search?q=${searchTerm}`;
-      const response = await fetch(url);
-
-      if (!response.ok) throw new Error("Error occurred! ");
-
-      const data = await response.json();
-      setSearchResults(data.products);
-
-      setIsLoading(false);
-    } catch (error) {
-      console.log(error);
-
-      setIsLoading(false);
-      return toast.error(error.message);
-    }
+  function handleSearch(){
+    return navigate(`/search/${searchTerm}`);
   }
+
+  // async function handleSearch() {
+  //   if (searchTerm === "") {
+  //     return toast.warning("Search term is required.");
+  //   }
+
+  //   try {
+  //     setIsLoading(true);
+  //     const url = `https://dummyjson.com/products/search?q=${searchTerm}`;
+  //     const response = await fetch(url);
+
+  //     if (!response.ok) throw new Error("Error occurred! ");
+
+  //     const data = await response.json();
+  //     setSearchResults(data.products);
+
+  //     setIsLoading(false);
+  //   } catch (error) {
+  //     console.log(error);
+
+  //     setIsLoading(false);
+  //     return toast.error(error.message);
+  //   }
+  // }
 
   return (
     <div
@@ -47,8 +53,7 @@ function SearchBar({ setSearchResults, isLoading, setIsLoading }) {
         className=" border-r border-gray-700 px-4 py-2 rounded-l-2xl bg-neutral-800 
              hover:bg-gray-700 transition text-white font-medium"
         onClick={handleSearch}
-      >
-        {isLoading ? "Loading" : "Search"}
+      >Search
       </button>
 
       {/* <Search className=''/> */}
