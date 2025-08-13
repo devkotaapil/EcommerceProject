@@ -37,6 +37,8 @@ function App() {
             <Route path="/order" element={<Orders/>}  />
             <Route path="/cart" element={<Cart/>}  />
             <Route path="/search/:query" element={<Search/>}/>
+            <Route path="/productDetails/:id" element={<ProductDetails />} />
+
 
           </Routes>
 

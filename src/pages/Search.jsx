@@ -32,22 +32,34 @@ function Search(){
     handleSearch();
   },[query])
 
+  function handleAddBtn(){
+    
+  }
+
 
   return(
-    <Link to={`/details/${result.id}`} >
+    
     <div className="flex flex-wrap gap-10 items-center justify-center">
       {
          searchResults?.length > 0 ? searchResults.map((result)=>{
           return(
           <div className="bg-amber-400 flex flex-col w-50 items-center justify-center">
+            <Link key={result.id} to={`/productDetails/${result.id}`}>
             <img className="object-contain " src={result.images[0]} alt={result.title} />
             <span>{result.title}</span>
             <span>{result.id}</span>
-          </div>)
-         }) : <div>No </div>
+            </Link>
+            <Link key={result.id} to={`/cart/${result.id}`}>
+            <button className="border bg-red-500 p-2 rounded-2xl hover:bg-red-300 hover:cursor-pointer"
+            onClick={handleAddBtn}
+            >Add to Cart</button>
+            </Link>
+          </div>
+         )
+         }) : <div>Wait a Sec </div>
         
       }
-    </div></Link>
+    </div>
     
   )
 }

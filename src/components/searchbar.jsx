@@ -1,18 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import {useNavigate} from 'react-router-dom';
-
+import { memo } from "react";
+import { useRef } from "react";
 import { Search } from "lucide-react";
 import { SearchCheck } from "lucide-react";
 
-function SearchBar() {
+const SearchBar = memo (function SearchBar() {
   // const {setSearchResults, isLoading, setIsLoading} = props;
   const [searchTerm, setSearchTerm] = useState("");
   // const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const inputRef = useRef(null);
 
-  function handleInputChange(event) {
-    const query = event.target.value;
+  useEffect(()=>{
+    inputRef?.current?.focus();
+  },[])
+
+  function handleInputChange() {
+    // const query = event.target.value;
+    const query = inputRef.current?.value;
     setSearchTerm(query);
   }
 
@@ -59,6 +66,7 @@ function SearchBar() {
       {/* <Search className=''/> */}
 
       <input 
+        ref={inputRef}
         type="text"
         value={searchTerm}
         onChange={handleInputChange}
@@ -67,6 +75,6 @@ function SearchBar() {
       />
     </div>
   );
-}
+})
 
 export default SearchBar;
